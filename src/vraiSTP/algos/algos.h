@@ -3,6 +3,8 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "initgraphe.h"
+#include "affichage.h"
 
 int comparer_mac(const MAC *a, const MAC *b);
 void lancer_STP(reseau_local *r);

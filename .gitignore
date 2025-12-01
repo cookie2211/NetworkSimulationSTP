@@ -1,14 +1,18 @@
-# Fichiers temporaires
-*.tmp
-*.bak
-*.swp
+# Dossiers de compilation et binaires
+/build/
+/bin/
 
-# Sorties de compilateur (si un jour tu génères des binaires)
+# Fichiers objets
 *.o
-*.obj
-*.exe
-*.out
+*.d
 
-# Fichiers système inutiles
-.DS_Store
-Thumbs.db
+# Executables
+STP
+
+# Éventuels fichiers temporaires de l'éditeur
+*~
+*.swp
+*.swo
+
+# Fichiers de logs ou traces (si tu en génères)
+/*.log

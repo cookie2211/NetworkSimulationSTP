@@ -1,4 +1,4 @@
-TARGET_EXEC ?= SAE-S21
+TARGET_EXEC ?= STP_Godmode
 
 BUILD_DIR ?= build
 TARGET_DIR ?= bin

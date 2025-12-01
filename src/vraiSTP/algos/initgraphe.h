@@ -112,7 +112,7 @@ typedef struct BPDU2
     size_t emmetteurport; // Port d’émission
 } BPDU2;
 
-void charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r);
+int charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r);
 void string_to_ipv4(const char *str, IPV4 *ip);
 void string_to_mac(const char *str, MAC *mac);
 void init_reseau(reseau_local *r);

@@ -1,5 +1,3 @@
-#include "initgraphe.h"
-#include "affichage.h"
 #include "algos.h"
 #include <stdlib.h>
 #include <math.h>

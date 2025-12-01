@@ -17,13 +17,12 @@ void string_to_ipv4(const char *str, IPV4 *ip)
            &ip->bytes[0], &ip->bytes[1], &ip->bytes[2], &ip->bytes[3]);
 }
 
-void charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r)
+int charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r)
 {
     FILE *f = fopen(nom_fichier, "r");
     if (!f)
     {
-        perror("Erreur ouverture fichier config");
-        exit(1);
+        return EXIT_FAILURE;
     }
     size_t nb_equipements, nb_cables;
     fscanf(f, "%zu %zu\n", &nb_equipements, &nb_cables);
@@ -66,6 +65,7 @@ void charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r)
             ajouter_equipement(r, e);
         }
     }
+    return EXIT_SUCCESS;
 
     // Lecture des câbles
     for (size_t i = 0; i < nb_cables; i++)
