@@ -17,13 +17,9 @@ void string_to_ipv4(const char *str, IPV4 *ip)
            &ip->bytes[0], &ip->bytes[1], &ip->bytes[2], &ip->bytes[3]);
 }
 
-int charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r)
+void charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r)
 {
     FILE *f = fopen(nom_fichier, "r");
-    if (!f)
-    {
-        return EXIT_FAILURE;
-    }
     size_t nb_equipements, nb_cables;
     fscanf(f, "%zu %zu\n", &nb_equipements, &nb_cables);
 
@@ -55,6 +51,7 @@ int charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r)
             sw.taille_tabdecomm = 0;
             sw.capacite_tabdecomm = 8;
             sw.tabdecomm = malloc(sw.capacite_tabdecomm * sizeof(table_de_commutation_));
+            memset(sw.tabdecomm, 0, sw.capacite_tabdecomm * sizeof(table_de_commutation_));
             sw.switchracine = sw.mac;
             if (sw.tabdecomm == NULL)
             {
@@ -65,7 +62,6 @@ int charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r)
             ajouter_equipement(r, e);
         }
     }
-    return EXIT_SUCCESS;
 
     // Lecture des câbles
     for (size_t i = 0; i < nb_cables; i++)
@@ -118,6 +114,14 @@ void deinit_reseau(reseau_local *r)
 {
     // libère la mémoire qui avait été allouée dans la fonction init_reseau
     // réinitialise les champs internes du reseau r
+    for(size_t i = 0; i < r->ordre; i++)
+    {
+        if(r->equipements[i].type == SWITCH)
+        {
+            free(r->equipements[i].switchh.tabdecomm);
+            r->equipements[i].switchh.tabdecomm = NULL;
+        }
+    }
     free(r->equipements);
     free(r->cable);
     r->equipements = NULL;
@@ -204,8 +208,20 @@ bool add_cable(reseau_local *r, cable c)
             // Vérification de la capacité
             if (sw1->taille_tabdecomm >= sw1->capacite_tabdecomm)
             {
+                size_t ancienne_capacite = sw1->capacite_tabdecomm;
+
                 sw1->capacite_tabdecomm *= 2;
+
                 table_de_commutation_ *temp = realloc(sw1->tabdecomm, (sw1->capacite_tabdecomm) * sizeof(table_de_commutation_));
+
+                sw1->tabdecomm = temp;
+
+                memset(
+                    &sw1->tabdecomm[ancienne_capacite],
+                    0,
+                    (sw1->capacite_tabdecomm - ancienne_capacite)
+                        * sizeof(table_de_commutation_)
+                );
                 if (temp == NULL)
                 {
                     printf("erreur du realloc");
@@ -216,8 +232,21 @@ bool add_cable(reseau_local *r, cable c)
 
             if (sw2->taille_tabdecomm >= sw2->capacite_tabdecomm)
             {
+                size_t ancienne_capacite = sw2->capacite_tabdecomm;
+
                 sw2->capacite_tabdecomm *= 2;
+
                 table_de_commutation_ *temp = realloc(sw2->tabdecomm, (sw2->capacite_tabdecomm) * sizeof(table_de_commutation_));
+
+                sw2->tabdecomm = temp;
+
+                memset(
+                    &sw2->tabdecomm[ancienne_capacite],
+                    0,
+                    (sw2->capacite_tabdecomm - ancienne_capacite)
+                        * sizeof(table_de_commutation_)
+                );
+                
                 if (temp == NULL)
                 {
                     printf("erreur du realloc");

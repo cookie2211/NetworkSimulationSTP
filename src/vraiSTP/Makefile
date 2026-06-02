@@ -1,4 +1,5 @@
 TARGET_EXEC ?= STP
+
 BUILD_DIR ?= build
 TARGET_DIR ?= bin
 SRC_DIRS ?= .

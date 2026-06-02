@@ -90,38 +90,31 @@ char *get_type_trame(const TrameEthernet *trame)
 
 //& afficher bieng pr utilisateur
 //: %02x pr les print : permet de print un int ss forme d'un 2-digits en hexadecimal (2 chiffres quoi (aled (jss fatiguee jpp)))
-void afficher_trame_pr_user(const TrameEthernet *trame)
+void afficher_trame_pr_user(const TrameEthernet *trame, char* txt)
 {
+    printf("<DEBUG> fonction en cours: %s\n", txt);
     printf("========== TRAME ETHERNET ==========\n");
     printf("Adresse MAC destination : %02X:%02X:%02X:%02X:%02X:%02X\n", trame->destination.bytes[0], trame->destination.bytes[1], trame->destination.bytes[2], trame->destination.bytes[3], trame->destination.bytes[4], trame->destination.bytes[5]); //$ whaaa la ligne + longue que mon avenir
     printf("Adresse MAC source      : %02X:%02X:%02X:%02X:%02X:%02X\n", trame->source.bytes[0], trame->source.bytes[1], trame->source.bytes[2], trame->source.bytes[3], trame->source.bytes[4], trame->source.bytes[5]);
     printf("Type de trame           : 0x%04x (%s)\n", trame->type, get_type_trame(trame));
-    printf("Données de la trame     : %s (%d octets) \n", trame_en_string(trame), trame->taille_data);
+    printf("Données de la trame     : ");
+    afficher_data_trame(trame);
+    printf(" (%d octets)\n", trame->taille_data);
     printf("\n\n");
 }
 
 //& afficher la trame en string
-char *trame_en_string(const TrameEthernet *t)
+void afficher_data_trame(const TrameEthernet *t)
 {
-    int taille = t->taille_data;
-    char *str = NULL;
-    str = malloc((taille + 1) * sizeof(char));
-    if (str == NULL)
-    {
-        printf("Erreur d'allocation dans le tas.\n");
-        exit(1);
-    }
-    for (int i = 0; i < taille; i++)
+    for (int i = 0; i < t->taille_data; i++)
     {
         uint8_t c = t->data[i];
+
         if (c >= 32 && c <= 126)
-            str[i] = (char)c;
+            putchar(c);
         else
-            str[i] = '.';
-        //~ ça là au dessus c pr éviter d'imprimer du kk genre des tab ou quoi qui vont juste clc, ça les remplace apr des pts
+            putchar('.');
     }
-    str[taille] = '\0'; //~ le dernier caractere c \0, caractere de fin de chaine
-    return str;
 }
 
 //& mtn afficher la trame juste en moche pr ns paske ns osef si c beau (c faux je men fous pas jveux aussi des belles trames donnez moi mes belles trames jveux aps des trucs moches ca fait souffrir jveux pu réflexhir aled aaaa)

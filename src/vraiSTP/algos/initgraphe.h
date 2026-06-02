@@ -95,7 +95,7 @@ typedef struct trame_ethernet
     uint32_t fcs; // peut rester simulé ou à 0
 } TrameEthernet;
 
-typedef struct BPDU
+typedef struct BPDU //Trouver le switch racine.
 {
     MAC root_id;         // MAC du switch racine
     int root_priority;   // Priorité du switch racine
@@ -104,7 +104,7 @@ typedef struct BPDU
     size_t port_id;      // Identifiant du port d'envoi (simulé ici)
 } BPDU;
 
-typedef struct BPDU2
+typedef struct BPDU2 //Trouver le root port.
 {
     MAC racinemac;        // MAC du switch racine
     int cout;             // Coût cumulatif jusqu'à la racine
@@ -112,7 +112,7 @@ typedef struct BPDU2
     size_t emmetteurport; // Port d’émission
 } BPDU2;
 
-int charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r);
+void charger_reseau_depuis_fichier(const char *nom_fichier, reseau_local *r);
 void string_to_ipv4(const char *str, IPV4 *ip);
 void string_to_mac(const char *str, MAC *mac);
 void init_reseau(reseau_local *r);

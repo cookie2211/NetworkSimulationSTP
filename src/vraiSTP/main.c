@@ -1,31 +1,37 @@
 #include <stdio.h>
-#include "./algos/algos.h"
-#include "./algos/initgraphe.h"
-#include "./algos/affichage.h"
+#include "initgraphe.h"
+#include "algos.h"
+#include "affichage.h"
 #include <time.h>
 
-//: int a = 0b xxxxx ==> affiche xxxxxx en binaire
-
-// gcc -Wall -Wextra -o test test.c
 int main(int argc, char *argv[])
 {
-    // FAIRE GAFFE CAR SI C TROP RAPIDE SRAND VA PAS ETRE CONTENT, A INIT 1 SEULE FOIS ET AU DEBUT DU PROGRAMME
-    // int b = 0b0101; -> entier en binaire, jsp si ça sera utile
-    // printf("%d\n", b);
-    if (argc != 2){
-        perror("vous devez écrire la commande sous cette forme : ./bin/STP ./fichiers_reseau/fichier.txt\n");
+    if (argc != 2)
+    {
+        printf("Usage : %s <fichier_reseau.txt>\n", argv[0]);
         return EXIT_FAILURE;
     }
+
+    FILE *f = fopen(argv[1], "r"); //fopen -> (nom_du_fichier, mode) mode "r" signifie read 
+
+    if (f == NULL) // si le fichier existe pas
+    {
+        printf("Erreur : impossible d'ouvrir le fichier '%s'\n", argv[1]);
+        return EXIT_FAILURE;
+    }
+
+    fclose(f);
+
     reseau_local r;
     init_reseau(&r);
-    if (charger_reseau_depuis_fichier(argv[1], &r) == -1){
-        perror("Erreur ouverture fichier");
-        return EXIT_FAILURE;
-    }
+    printf(argv[1]);
+    charger_reseau_depuis_fichier(argv[1], &r);
     afficher(&r);
-
     lancer_STP(&r);
     afficher(&r);
     deinit_reseau(&r);
-    return 0;
+    return EXIT_SUCCESS;
 }
+
+//: int a = 0b xxxxx ==> affiche xxxxxx en binaire
+// int b = 0b0101; -> entier en binaire, jsp si ça sera utile
